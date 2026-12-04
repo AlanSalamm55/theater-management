@@ -1,5 +1,7 @@
 # 3. TDD and test doubles
 
+**Theater Management System** · SE506 · Team: Alan Salam Mohammed, Amanj Shekhmohamed Khdhir
+
 ## Episode 1: the expiry instant (Sprint 0, real logs)
 
 - **Red.** Test first: at exactly 15 minutes the seat must be free. The first

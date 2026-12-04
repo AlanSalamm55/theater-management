@@ -1,5 +1,7 @@
 # 2. Strategy and State
 
+**Theater Management System** · SE506 · Team: Alan Salam Mohammed, Amanj Shekhmohamed Khdhir
+
 ## Strategy vs State: which is which
 
 | | Strategy: `PatronPolicy` | State: `Booking` phases |

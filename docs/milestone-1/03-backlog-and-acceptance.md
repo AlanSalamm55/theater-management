@@ -1,5 +1,7 @@
 # 3. Backlog and acceptance
 
+**Theater Management System** · SE506 · Team: Alan Salam Mohammed, Amanj Shekhmohamed Khdhir
+
 ## Epics and ordered backlog
 
 | # | ID | Story | Epic | Est. |

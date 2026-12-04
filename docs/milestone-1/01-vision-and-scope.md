@@ -1,5 +1,7 @@
 # 1. Vision and scope (Sprint 0)
 
+**Theater Management System** · SE506 · Team: Alan Salam Mohammed, Amanj Shekhmohamed Khdhir
+
 ## Vision
 
 A box office clerk can see which seats are free for a performance, hold them for a

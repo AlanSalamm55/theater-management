@@ -1,5 +1,7 @@
 # 4. Sprint 3 retrospective
 
+**Theater Management System** · SE506 · Team: Alan Salam Mohammed, Amanj Shekhmohamed Khdhir
+
 ## Capacity: forecast vs actual
 
 | | Forecast | Actual |

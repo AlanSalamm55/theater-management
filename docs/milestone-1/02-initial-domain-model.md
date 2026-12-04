@@ -1,5 +1,7 @@
 # 2. Initial domain model
 
+**Theater Management System** · SE506 · Team: Alan Salam Mohammed, Amanj Shekhmohamed Khdhir
+
 ## Smell diagnosis (the starting point)
 
 The first sketch was one `BoxOffice` class with a `Map<String, String>` of seat →

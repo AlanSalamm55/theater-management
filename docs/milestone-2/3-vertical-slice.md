@@ -1,6 +1,6 @@
 # 3. Vertical Slice
 
-**Theater Management System** · SE506 · Team: Alan Salam Mohammed, Amanj Shexmohammed<br>
+**Theater Management System** · SE506 · Team: Alan Salam Mohammed, Amanj Shekhmohamed Khdhir<br>
 **Sprint 1** · 1–4 December 2026
 
 ---

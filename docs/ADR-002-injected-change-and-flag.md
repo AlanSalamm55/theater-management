@@ -1,5 +1,7 @@
 # ADR-002: CR-01 group booking behind a feature flag, failing closed
 
+**Theater Management System** · SE506 · Team: Alan Salam Mohammed, Amanj Shekhmohamed Khdhir
+
 **Status:** Accepted (Sprint 3). **Deciders:** Alan, Amanj.
 
 ## Context

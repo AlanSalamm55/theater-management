@@ -1,5 +1,7 @@
 # 3. Layered package architecture
 
+**Theater Management System** · SE506 · Team: Alan Salam Mohammed, Amanj Shekhmohamed Khdhir
+
 ## Packages
 
 ```mermaid

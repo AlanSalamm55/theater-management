@@ -1,6 +1,8 @@
 # 5. Team agreements and Definition of Done
 
-Team: **Alan Salam Mohammed** and **Amanj Shexmohammed**.
+**Theater Management System** · SE506 · Team: Alan Salam Mohammed, Amanj Shekhmohamed Khdhir
+
+Team: **Alan Salam Mohammed** and **Amanj Shekhmohamed Khdhir**.
 
 ## Definition of Done (C.4)
 

@@ -1,6 +1,6 @@
 # 1. Requirements Gathering
 
-**Theater Management System** · SE506 · Team: Alan Salam Mohammed, Amanj Shexmohammed<br>
+**Theater Management System** · SE506 · Team: Alan Salam Mohammed, Amanj Shekhmohamed Khdhir<br>
 **Sprint 0** · 20–27 November 2026
 
 ---

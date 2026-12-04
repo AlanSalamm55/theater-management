@@ -1,5 +1,7 @@
 # 1. Smells and the SOLID model (Sprint 1)
 
+**Theater Management System** · SE506 · Team: Alan Salam Mohammed, Amanj Shekhmohamed Khdhir
+
 ## Change pressures
 
 What the box office told us is likely to change:

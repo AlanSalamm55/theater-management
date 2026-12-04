@@ -1,6 +1,6 @@
 # 2. Low-Fidelity Wireframes
 
-**Theater Management System** · SE506 · Team: Alan Salam Mohammed, Amanj Shexmohammed<br>
+**Theater Management System** · SE506 · Team: Alan Salam Mohammed, Amanj Shekhmohamed Khdhir<br>
 **Sprint 1** · 28 November – 3 December 2026
 
 ---

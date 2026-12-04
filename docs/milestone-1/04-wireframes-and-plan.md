@@ -1,5 +1,7 @@
 # 4. Wireframes and plan
 
+**Theater Management System** · SE506 · Team: Alan Salam Mohammed, Amanj Shekhmohamed Khdhir
+
 The three views were sketched first as text, then revised after trying the first
 window (it showed ids instead of names, and selling took two steps). The Swing window
 `ui.BoxOfficeFrame` follows them (run `java -jar target/theater-management.jar`).

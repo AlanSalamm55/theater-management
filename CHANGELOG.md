@@ -1,5 +1,7 @@
 # Change log
 
+**Theater Management System** · SE506 · Team: Alan Salam Mohammed, Amanj Shekhmohamed Khdhir
+
 What changed, in plain words, newest first. Each entry says **what** and **why**.
 
 ## 4 Dec 2026 (later): walk-ins and name checks

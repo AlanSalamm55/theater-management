@@ -1,5 +1,7 @@
 # 3. Boundary tests, the feature flag and CI/CD
 
+**Theater Management System** · SE506 · Team: Alan Salam Mohammed, Amanj Shekhmohamed Khdhir
+
 ## The boundary: the approval register file
 
 `config/group-approvals.csv`, edited by the outreach office:

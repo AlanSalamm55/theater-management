@@ -1,5 +1,7 @@
 # 2. Interfaces and dependency inversion
 
+**Theater Management System** · SE506 · Team: Alan Salam Mohammed, Amanj Shekhmohamed Khdhir
+
 ## Narrow ports, owned by the domain
 
 All in `theater.domain.port`. Each one says only what the box office needs.

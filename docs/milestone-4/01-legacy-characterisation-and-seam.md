@@ -1,5 +1,7 @@
 # 1. Legacy code: characterisation and a seam (Sprint 3)
 
+**Theater Management System** · SE506 · Team: Alan Salam Mohammed, Amanj Shekhmohamed Khdhir
+
 The legacy class is `application.LateCancellationFeeReport`, a report Finance runs every
 morning and pastes into Excel. Three commits show the steps:
 

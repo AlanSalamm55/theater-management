@@ -1,5 +1,7 @@
 # 1. Adapter, and the other patterns we considered (Sprint 2)
 
+**Theater Management System** · SE506 · Team: Alan Salam Mohammed, Amanj Shekhmohamed Khdhir
+
 ## Adapter: the legacy patron registry
 
 The theater already has an old patron registry. It answers a code with a row of

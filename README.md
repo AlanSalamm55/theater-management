@@ -1,7 +1,7 @@
 # Theater Management System
 
 SE506 Object Oriented Development and Agile Practices, University of Kurdistan Hewlêr.
-Team: **Alan Salam Mohammed** and **Amanj Shexmohammed**.
+Team: **Alan Salam Mohammed** and **Amanj Shekhmohamed Khdhir**.
 
 A box office clerk can see which seats are free for a performance, hold them for a
 named patron while the patron decides, and confirm the sale, **without the same seat

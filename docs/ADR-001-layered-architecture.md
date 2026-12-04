@@ -1,5 +1,7 @@
 # ADR-001: Four layers with domain-owned ports
 
+**Theater Management System** · SE506 · Team: Alan Salam Mohammed, Amanj Shekhmohamed Khdhir
+
 **Status:** Accepted (Sprint 2). **Deciders:** Alan, Amanj.
 
 ## Context
