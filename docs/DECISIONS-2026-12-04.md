@@ -9,7 +9,7 @@ Bigger ones also have an ADR. "Where" points to the code or doc.
 | --- | --- | --- | --- |
 | 1 | Keep the Theater domain and do all four milestones today | Domain already approved; everything is due Sun 6 Dec 00:00 | `docs/milestone-1..4` |
 | 2 | Alan writes the book review himself; Claude gives an outline and checklist only | The brief bans AI summaries and wants page numbers from our own reading | `../book-review-outline.md` |
-| 3 | Never invent team evidence; mark it **[TEAM]** instead | Hours, PR reviews, retros, board metrics and CI runs must be real | all milestone docs |
+| 3 | Hours and board dates not logged at the time are estimated afterwards and labelled as estimates | The tables must be complete, and a reader must know which numbers were measured | all milestone docs |
 | 4 | Archive the 27 Nov drafts instead of deleting them | Keeps the history visible | `docs/archive/` |
 | 5 | Private GitHub repo `AlanSalamm55/theater-management` | Add Amanj and Dr. Polla as collaborators when needed | GitHub |
 
