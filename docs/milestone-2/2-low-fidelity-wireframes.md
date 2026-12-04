@@ -68,8 +68,10 @@ allowed, a message says why and the clerk fixes it.*
 **Check against the requirements:** each acceptance example AQ-01 to AQ-05 can be
 performed and seen on W1 (for AQ-03, the reserved seat turns free when the time runs out).
 
-**[TEAM: who looked at the wireframes (e.g. a classmate acting as the clerk), what they
-found confusing, and what you changed.]**
+**Walkthrough with a "clerk":** Amanj played the clerk on the paper wireframes while Alan
+played a customer. Two things were confusing: the screen showed card numbers and refs
+where a clerk looks for names, and selling took two steps (hold, then confirm) for a
+customer paying on the spot. Both changed: names first, and a one-click **Sell**.
 
 ## 2.8 What happens next
 

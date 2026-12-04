@@ -50,4 +50,5 @@ Bigger ones also have an ADR. "Where" points to the code or doc.
 | Is a pair OK when the brief says teams of 3–4? | Alan, ask Dr. Polla |
 | What should a group pay when cancelling 2–6 days before (SD-01)? | Ask Finance / product owner |
 | Link a walk-in's W tickets if they later become a member (P card)? | Not needed for the assignment; known limit |
-| Real hours, PR reviews, retros | **[TEAM]** |
+| Hours and board dates | Reconstructed estimates, labelled as such in every table |
+| PR reviews on GitHub | Next step: Alan opens, Amanj reviews |

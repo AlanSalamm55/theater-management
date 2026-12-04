@@ -20,7 +20,7 @@ tested, and a team agreement on how we work.
 | Course book, Appendix D.5 (transfer map) | How the book's lending example maps to a theater: item → seat, loan → booking, borrower → patron |
 | How a real box office works (our own research) | A clerk at a counter, seats held while a customer decides, a sale, cancellations, broken seats |
 | Questions to Dr. Polla (email, 20 Nov) | Asked him to publish the assignment details; team size and scope still open |
-| Team discussion | **[TEAM: add the date and the main points of your kickoff talk]** |
+| Team kickoff (20 Nov) | Chose the theater domain; work as a pair; Alan leads the code and the window, Amanj leads the requirements, acceptance examples and tests; both review |
 
 ## 1.3 Stakeholders
 

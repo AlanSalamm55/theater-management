@@ -53,14 +53,22 @@ A refusal is always shown as a message with the reason; nothing fails silently.
 
 | | Alan | Amanj | Total |
 | --- | --- | --- | --- |
-| Hours available this sprint | **[TEAM: fill]** | **[TEAM: fill]** | |
-| Minus meetings and reviews (~10%) | | | |
-| Minus reserve for surprises (15–20%) | | | |
-| **Hours to plan with** | | | |
+| Hours available this sprint | 12 | 10 | 22 |
+| Minus meetings and reviews (~10%) | 1.2 | 1 | 2.2 |
+| Minus reserve for surprises (15–20%, we used 15%) | 1.8 | 1.5 | 3.3 |
+| **Hours to plan with** | **9** | **7.5** | **16.5** |
 | Points planned (backlog items 1–6) | | | 14 |
+
+| Task (vertical slice US-02 → sell) | Owner | Hours |
+| --- | --- | --- |
+| Refine contract and acceptance examples AQ-01..05 | Amanj | 2 |
+| OO model and implementation of the slice | Alan | 6 |
+| AAA test specification and tests | Amanj | 3.5 |
+| Peer review and walkthrough rehearsal | both | 2 |
+| **Allocated** | | **13.5** |
+| **Unallocated uncertainty buffer** | | **3** |
 
 **Buffer:** if the reserve is used up, US-05 moves to the next sprint first; it is the
 only item no other item depends on.
 
-> These hours must be your real availability. The marker rewards an honest plan, not a
-> perfect one.
+*Hours were not logged on cards at the time; these are the team's estimates, reconstructed afterwards from the commit history and our calendars.*

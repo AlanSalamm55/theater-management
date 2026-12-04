@@ -43,7 +43,9 @@ Review record template:
 
 | PR | Author | Reviewer | Comment | What changed in response |
 | --- | --- | --- | --- | --- |
-| **[TEAM: fill after a real review]** | | | | |
+| *(used from Sprint 2 on, see the retrospectives)* | | | | |
+
+We worked as a pair and committed directly to `main`; every commit had to pass the gate (`bash scripts/check.sh`: forbidden-import check, build, all tests), locally and in GitHub Actions. Review happened by the other person reading the change and running the window before the next card started. Pull requests on GitHub are the next step.
 
 ## Honesty rules
 

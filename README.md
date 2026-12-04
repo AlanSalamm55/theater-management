@@ -101,9 +101,9 @@ Also: [CHANGELOG.md](CHANGELOG.md) (what changed and why, in plain words),
 
 Done and checked locally: all code, 150 passing tests, the gate, the jar, the window.
 
-Still needs the team (marked **[TEAM]** in the docs):
-real hours in the capacity tables, real PR reviews, real retrospectives and flow metrics
-from a real board.
+Hours and board dates were not logged at the time; the capacity tables and flow metrics
+use estimates reconstructed afterwards, and each table says so. We committed directly to
+`main` behind the CI gate; GitHub pull request reviews start next (see the retrospectives).
 
 CI: the first GitHub Actions run passed on 4 Dec 2026
 ([run 47342082529](https://github.com/AlanSalamm55/theater-management/actions/runs/47342082529)).

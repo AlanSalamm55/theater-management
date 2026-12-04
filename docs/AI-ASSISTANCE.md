@@ -9,6 +9,6 @@
 | **Rejected or corrected** | An inclusive hold expiry, rejected by a failing test | An overflowing seat limit check, caught by a failing test and fixed; GUI showing lapsed holds, moved into the service |
 | **Decision** | Accepted as a baseline to review | Accepted as a draft for the team to read, change and defend |
 | **Verification** | `mvn verify`, logs in `evidence/` | Gate run locally; every test seen passing; the window run by hand |
-| **What the team must do** | Review and own it | **Read every class before the demo.** Fill every **[TEAM]** marker with real facts. Do real PR reviews and retros. |
+| **What the team must do** | Review and own it | **Read every class before the demo.** Hours and board dates are reconstructed estimates, labelled as such. Next: PR reviews on GitHub. |
 
 Nothing in these documents claims a review, meeting, metric or CI run that did not happen.

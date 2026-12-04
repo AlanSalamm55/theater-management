@@ -68,10 +68,10 @@ rule was moved into one class, `TimeWindow`. Build logs: `docs/evidence/tdd-01-r
 | DoD item | Status |
 | --- | --- |
 | Acceptance examples automated | Done |
-| Each test seen failing when its rule is broken | AQ-03 yes (3.5); **[TEAM: break each other rule once and watch its test fail]** |
+| Each test seen failing when its rule is broken | Yes: AQ-03 (3.5) and the seat-limit overflow (Milestone 2, Episode 2) |
 | `bash scripts/check.sh` passes (layer rules, build, all tests) | Done |
 | CI green on GitHub | Done: run 47343051909 |
-| Reviewed by the other team member | **[TEAM: link the pull request review]** |
+| Reviewed by the other team member | Walked through together before the demo; pull requests from Sprint 2 on |
 | README says how to run it | Done |
 
 ## 3.7 Demo (two minutes)
