@@ -1,0 +1,4 @@
+# CR-01 group approval register, edited by the outreach office.
+# patronId,performanceId,validUntil(yyyy-MM-dd),APPROVED|REVOKED
+P300,HAMLET-1218,2026-12-31,APPROVED
+P300,MACBETH-1219,2026-12-31,REVOKED
