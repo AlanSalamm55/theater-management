@@ -12,7 +12,7 @@ ever being sold twice**.
 Needs JDK 17 and Maven 3.9. On Windows use Git Bash for the gate.
 
 ```bash
-bash scripts/check.sh                          # the gate: layer rules, build, 107 tests, jar
+bash scripts/check.sh                          # the gate: layer rules, build, 112 tests, jar
 java -jar target/theater-management.jar        # the Swing box office window
 java -jar target/theater-management.jar --console   # a scripted run, no window
 ```
@@ -20,21 +20,31 @@ java -jar target/theater-management.jar --console   # a scripted run, no window
 `--approvals <file>` points the app at another group approval CSV
 (default `config/group-approvals.csv`).
 
-### Things to try in the window
+### Using the window (how a sale works)
 
-| Do this | You should see |
+1. **Show:** pick the performance (Hamlet or Macbeth).
+2. **Customer:** pick them from the list (name, type, card number) or type a card number.
+3. **Seats:** click the green seats they want; they turn blue.
+4. **Sell to customer:** the seats turn red and the ticket appears under *Sold tickets*.
+   Use **Reserve (pay later)** instead if they have not paid; it runs out by itself
+   (15 min standard, 30 min member).
+
+**Who has a seat?** Hover over it, or click a red or amber seat: *Seat details* shows the
+customer's name and the ticket is selected in the list.
+
+| Try this | You should see |
 | --- | --- |
-| Patron `P100`, click C5 and C6, **Hold picked seats** | Seats turn amber; hold appears in the Holds tab |
-| Patron `P200`, try C5 | Refused: "Seat C5 is not free" |
-| Holds tab, **Confirm** | Seats turn red; audit lines and the notice in the log |
-| Bookings tab, **Check in**, then **Cancel** | Cancel refused: "Cannot cancel a CHECKED_IN booking" |
-| Patron `P300` (a school), hold 10 seats | Refused: group booking is switched off |
-| Tick **Group booking flag**, try again on Hamlet | Held for 1 day (approved in the CSV) |
-| Same on Macbeth | Refused: approval revoked |
-| Tick **Notices fail**, confirm a hold | Booking kept, warning that the notice was not sent |
-| Tick **Registry down**, hold anything | Refused: patron registry unavailable |
+| Sell C5, C6 to Rawa Ahmed, then pick Dana Karim and click C5 | "Sold to Rawa Ahmed" in Seat details |
+| Sell 7 seats to Rawa Ahmed | Refused: standard customers may have at most 6 |
+| Sold tickets: **Customer arrived**, then **Cancel ticket** | Cancel refused: already checked in |
+| Erbil Drama School (a group), sell 10 seats | Refused: group booking is switched off |
+| Tick **Group booking on**, try again on Hamlet / Macbeth | Allowed on Hamlet; refused on Macbeth (approval revoked) |
+| Tick **Notices fail**, sell | Ticket kept, warning that the notice was not sent |
+| Tick **Patron registry down**, sell | Refused: patron registry unavailable |
 
-Sample patrons: P100 standard, P200 member, P300 group, P400 lapsed, P500 corrupted row.
+**Why the card number (P100) is there:** two customers can have the same name, so the
+system keys on the card number from the patron registry. The screen shows the name
+first; the card number and ticket ref (H1, B2) are only for telling things apart.
 
 ## How it is built
 
@@ -72,7 +82,7 @@ Also: [CHANGELOG.md](CHANGELOG.md) (what changed and why, in plain words),
 
 ## Honest status
 
-Done and checked locally: all code, 107 passing tests, the gate, the jar, the window.
+Done and checked locally: all code, 112 passing tests, the gate, the jar, the window.
 
 Still needs the team (marked **[TEAM]** in the docs):
 real hours in the capacity tables, real PR reviews, real retrospectives, flow metrics

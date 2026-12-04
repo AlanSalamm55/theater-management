@@ -1,39 +1,43 @@
 # 4. Wireframes and plan
 
-The three views were sketched first as text. The Swing window `ui.BoxOfficeFrame`
-follows them (run `java -jar target/theater-management.jar`).
+The three views were sketched first as text, then revised after trying the first
+window (it showed ids instead of names, and selling took two steps). The Swing window
+`ui.BoxOfficeFrame` follows them (run `java -jar target/theater-management.jar`).
 
 ## View A: seat map (US-02, US-03, US-06)
 
 ```
 +---------------------------------------------------------------+
-| Performance: [Hamlet 18 Dec 19:00   v]   Patron: [P100     ]  |
+| 1. Show: [Hamlet - Fri 18 Dec, 19:00 v]                        |
+| 2. Customer: [Rawa Ahmed - STANDARD - card P100 v]  ok        |
 +---------------------------------------------------------------+
 |  A  [1][2][3][4][5][6][7][8][9][10]                           |
 |  B  [1][2][X][4] ...         green = free   amber = held      |
 |  C  [1][2][3][4][5][6] ...   red = sold     grey = out        |
 |                              blue = picked                    |
-| [Hold picked seats]   [Take picked seat out of service]       |
+| Picked: C5, C6 (2)          Free: 58 of 60                    |
+| [4. Sell to customer] [Reserve (pay later)] [Mark broken]     |
+| Hover / click a red seat -> "Sold to Rawa Ahmed, Paid"        |
 +---------------------------------------------------------------+
 ```
 
-## View B: holds (US-04)
+## View B: reservations, not paid (US-03, US-04)
 
 ```
 +-------------------------- Holds -------------------------------+
-| H1  P100  Hamlet  C5, C6   expires 12:15                       |
-| H3  P200  Hamlet  D1..D4   expires 12:31                       |
-|                                     [Confirm]   [Release]      |
+| Rawa Ahmed  Hamlet  C5, C6   12 min left                       |
+| Dana Karim  Hamlet  D1..D4   28 min left                       |
+|                       [Customer paid: sell]  [Release seats]   |
 +----------------------------------------------------------------+
 ```
 
-## View C: bookings and activity (US-05, US-07, US-08)
+## View C: sold tickets and activity (US-05, US-07, US-08)
 
 ```
 +-------------------------- Bookings ----------------------------+
-| ID | Patron | Show   | Seats  | Status                         |
-| B2 | P100   | Hamlet | C5, C6 | CONFIRMED                      |
-|                          [Check in] [Complete] [Cancel]        |
+| Customer   | Show   | Seats  | Status  | Ref                   |
+| Rawa Ahmed | Hamlet | C5, C6 | Paid    | B2                    |
+|        [Customer arrived] [Show over] [Cancel ticket]          |
 +----------------------------------------------------------------+
 | [ ] Group booking flag  [ ] Notices fail  [ ] Registry down    |
 | 12:00:01 Held [C5, C6] as H1 ...                               |

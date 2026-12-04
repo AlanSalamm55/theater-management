@@ -2,6 +2,18 @@
 
 What changed, in plain words, newest first. Each entry says **what** and **why**.
 
+## 4 Dec 2026 (later): easier counter screen
+
+- **The window follows the clerk's steps:** 1. show, 2. customer, 3. seats, 4. Sell.
+  Why: the old screen made you type a card number and do hold then confirm.
+- **One-click Sell** (`BoxOfficeService.sell`) for customers paying now. Reserve is still
+  there for pay-later.
+- **Who has this seat?** Hover or click a taken seat to see the customer's name; the
+  matching ticket is selected. New queries `bookingOn` and `liveHoldOn`.
+- **Names instead of ids:** customers picked from a list by name; tickets and
+  reservations show names, show titles and minutes left. Ids kept as a small "Ref".
+- 5 new tests (112 in total).
+
 ## 4 Dec 2026: Sprints 1–3
 
 **Code**
