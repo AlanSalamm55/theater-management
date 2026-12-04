@@ -10,12 +10,17 @@ public class LateCancellationFeeReport {
 
     // rows: bookingId, category, price, showDate (yyyy-MM-dd)
     public String run(List<String[]> rows) {
+        return run(rows, LocalDate.now());
+    }
+
+    // Seam (M4): the same report for a given day, so a test can pin the date.
+    String run(List<String[]> rows, LocalDate today) {
         String out = "BOOKING   CATEGORY  PRICE     FEE\n";
         double total = 0;
         for (String[] r : rows) {
             if (r == null || r.length < 4) continue;
             double price = Double.parseDouble(r[2]);
-            long days = ChronoUnit.DAYS.between(LocalDate.now(), LocalDate.parse(r[3]));
+            long days = ChronoUnit.DAYS.between(today, LocalDate.parse(r[3]));
             double fee;
             if (days >= 7) {
                 fee = 0;
