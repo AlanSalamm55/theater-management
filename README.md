@@ -97,5 +97,8 @@ Also: [CHANGELOG.md](CHANGELOG.md) (what changed and why, in plain words),
 Done and checked locally: all code, 150 passing tests, the gate, the jar, the window.
 
 Still needs the team (marked **[TEAM]** in the docs):
-real hours in the capacity tables, real PR reviews, real retrospectives, flow metrics
-from a real board, and the link to the first green GitHub Actions run.
+real hours in the capacity tables, real PR reviews, real retrospectives and flow metrics
+from a real board.
+
+CI: the first GitHub Actions run passed on 4 Dec 2026
+([run 47342082529](https://github.com/AlanSalamm55/theater-management/actions/runs/47342082529)).

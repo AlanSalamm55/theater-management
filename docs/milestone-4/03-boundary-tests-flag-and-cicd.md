@@ -76,8 +76,10 @@ Also: `rollback_turningTheFlagOffAgainStopsNewGroupHolds`.
 | 4 | Package | `mvn verify` builds `target/theater-management.jar` | — |
 | 5 | Keep artifacts | upload test reports + jar | — |
 
-> **[TEAM: after pushing, paste the link to the first green Actions run here.]** The
-> workflow has not run on GitHub yet, so we do not claim a green run.
+**First hosted run:** green on 4 Dec 2026 for commit `3634c96`:
+https://github.com/AlanSalamm55/theater-management/actions/runs/47342082529
+(GitHub warned that the v4 actions run on a deprecated Node version; moving to the v5
+actions is a small follow-up.)
 
 ## CI vs continuous delivery vs continuous deployment
 
