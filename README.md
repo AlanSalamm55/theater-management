@@ -80,6 +80,11 @@ Arrows point inward: `ui → application → domain ← infrastructure`. Checked
 
 ## Documents
 
+**Start here (Sprint 0 → Sprint 1):**
+1. [Requirements Gathering](docs/milestone-1/1-Requirements-Gathering.pdf) (Sprint 0, 20–27 Nov)
+2. [Low-Fidelity Wireframes](docs/milestone-2/2-Low-Fidelity-Wireframes.pdf) (Sprint 1, 28 Nov – 3 Dec)
+3. [Vertical Slice](docs/milestone-2/3-Vertical-Slice.pdf) (Sprint 1, 1–4 Dec)
+
 | Milestone | Folder |
 | --- | --- |
 | 1 · Sprint 0: vision, domain model, backlog, wireframes, DoD | [docs/milestone-1](docs/milestone-1) |
