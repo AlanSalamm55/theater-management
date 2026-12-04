@@ -12,7 +12,8 @@
 | 6 | US-05 | As a clerk, I cancel a booking before check-in so the seats go back on sale | EP-3 Changes | 2 |
 
 Later: US-06 seat out of service, US-07 check in, US-08 complete, CR-01 group booking,
-US-09 add a patron at the counter with a type (added after trying the window).
+US-09 add a patron at the counter with a type, US-10 sell to a walk-in without
+registering (both added after trying the window).
 
 **Why this order.** EN-01 first, because a broken pipeline found in the last week cannot
 be fixed by working harder. US-01 and US-02 next: everything needs a performance, and

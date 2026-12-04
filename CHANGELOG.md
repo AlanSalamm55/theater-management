@@ -2,6 +2,17 @@
 
 What changed, in plain words, newest first. Each entry says **what** and **why**.
 
+## 4 Dec 2026 (later): walk-ins and name checks
+
+- **Walk-in button (US-10).** One click, name optional, standard, own card W1, W2, ...
+  Why: someone who just wants a ticket should not have to register, but must not share
+  a seat limit with every other stranger.
+- **Name rule** (`PatronName`): letters of any alphabet, digits after the first letter,
+  spaces, `'`, `-`, `.`; 2–50 characters. Symbols and emoji are refused. If a name is
+  refused, the dialog stays open with what was typed.
+- **Decisions log:** `docs/DECISIONS-2026-12-04.md` lists every decision made today.
+- 150 tests (each row of a table test counts as one).
+
 ## 4 Dec 2026 (later): Add patron with a type
 
 - **New customer became Add patron.** The clerk types a name and chooses Standard,

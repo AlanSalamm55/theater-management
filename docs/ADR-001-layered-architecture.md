@@ -25,7 +25,7 @@ only class that may import infrastructure; it builds everything with constructor
 
 ## Consequences
 
-- ✔ Rules are tested with fakes in milliseconds (119 tests, < 2 s).
+- ✔ Rules are tested with fakes in milliseconds (150 tests, < 2 s).
 - ✔ A database or email sender is a new infrastructure class only.
 - ✘ More files and one more hop (service → port → adapter) to read.
 - The rule is enforced by `scripts/check.sh` and `ArchitectureRulesTest`.

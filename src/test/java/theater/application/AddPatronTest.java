@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.stream.IntStream;
 import org.junit.jupiter.api.Test;
 import theater.domain.FeatureDisabledException;
+import theater.domain.InvalidNameException;
 import theater.domain.Patron;
 import theater.domain.PatronCategory;
 import theater.domain.PolicyViolationException;
@@ -81,12 +82,14 @@ class AddPatronTest {
     }
 
     @Test
-    void aBlankNameOrMissingTypeIsRefused() {
+    void aBadNameOrMissingTypeIsRefusedAndNothingIsAdded() {
         Fixture f = new Fixture();
 
-        assertThrows(IllegalArgumentException.class, () -> f.desk.addPatron("   ", PatronCategory.STANDARD));
-        assertThrows(IllegalArgumentException.class, () -> f.desk.addPatron(null, PatronCategory.STANDARD));
+        assertThrows(InvalidNameException.class, () -> f.desk.addPatron("   ", PatronCategory.STANDARD));
+        assertThrows(InvalidNameException.class, () -> f.desk.addPatron("Sara!!", PatronCategory.STANDARD));
         assertThrows(IllegalArgumentException.class, () -> f.desk.addPatron("Sara Ali", null));
+
+        assertEquals("C1", f.desk.addPatron("Sara Ali", PatronCategory.STANDARD).id().value());
     }
 
     @Test

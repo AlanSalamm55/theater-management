@@ -46,6 +46,7 @@ import theater.domain.Booking;
 import theater.domain.BookingId;
 import theater.domain.BookingStatus;
 import theater.domain.BoxOfficeException;
+import theater.domain.InvalidNameException;
 import theater.domain.Patron;
 import theater.domain.PatronCategory;
 import theater.domain.PatronId;
@@ -58,7 +59,7 @@ import theater.domain.port.DirectoryException;
 
 /**
  * The box office counter as a Swing window, laid out in the order the clerk works:
- * pick the show, pick the customer (or add a patron), click seats, Sell (or Reserve).
+ * pick the show, pick the customer (or add a patron or a walk-in), click seats, Sell (or Reserve).
  *
  * Thin by design: every button calls one BoxOfficeService method and then redraws.
  * No rule lives here; the window only turns ids into names a person can read.
@@ -124,7 +125,7 @@ final class BoxOfficeFrame extends JFrame {
         new Timer(2000, e -> refresh()).start();
         setMinimumSize(new Dimension(1150, 720));
         setLocationRelativeTo(null);
-        log.accept("Box office open. Pick a show, pick the customer (or Add patron), click seats, then Sell.");
+        log.accept("Box office open. Pick a show, pick the customer (or Add patron / Walk-in), click seats, then Sell.");
     }
 
     // ---- layout ----
@@ -148,6 +149,7 @@ final class BoxOfficeFrame extends JFrame {
         customerBox.addActionListener(e -> showCustomer());
         bar.add(customerBox);
         bar.add(button("Add patron", this::addPatron));
+        bar.add(button("Walk-in", this::addWalkIn));
         bar.add(customerInfo);
         return bar;
     }
@@ -274,17 +276,45 @@ final class BoxOfficeFrame extends JFrame {
         form.add(new JLabel("Type:"));
         form.add(type);
         form.add(privileges);
-        int answer = JOptionPane.showConfirmDialog(this, form, "Add patron",
-                JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
-        if (answer != JOptionPane.OK_OPTION) {
-            return;                                             // the clerk pressed Cancel
+        // A refused name re-opens the dialog with what was typed, so the clerk can fix it.
+        while (JOptionPane.showConfirmDialog(this, form, "Add patron",
+                JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE) == JOptionPane.OK_OPTION) {
+            try {
+                Patron patron = desk.addPatron(name.getText(), (PatronCategory) type.getSelectedItem());
+                select(patron);
+                log.accept("Added patron " + patron.name() + ": card " + patron.id() + ", "
+                        + patron.category().name().toLowerCase() + " (" + service.privilegesOf(patron.category()) + ")");
+                return;
+            } catch (InvalidNameException badName) {
+                JOptionPane.showMessageDialog(this, badName.getMessage(), "Check the name", JOptionPane.WARNING_MESSAGE);
+            }
         }
-        Patron patron = desk.addPatron(name.getText(), (PatronCategory) type.getSelectedItem());
+    }
+
+    /** Someone who just wants a ticket: one click, name optional, standard, their own W card. */
+    private void addWalkIn() {
+        JTextField name = new JTextField(18);
+        JPanel form = new JPanel(new GridLayout(0, 1, 4, 4));
+        form.add(new JLabel("Name (optional, leave empty if they prefer):"));
+        form.add(name);
+        form.add(new JLabel(html("<i>Standard customer: " + service.privilegesOf(PatronCategory.STANDARD) + "</i>")));
+        while (JOptionPane.showConfirmDialog(this, form, "Walk-in customer",
+                JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE) == JOptionPane.OK_OPTION) {
+            try {
+                Patron walkIn = desk.addWalkIn(name.getText());
+                select(walkIn);
+                log.accept("Walk-in " + walkIn.name() + ": card " + walkIn.id() + " (standard)");
+                return;
+            } catch (InvalidNameException badName) {
+                JOptionPane.showMessageDialog(this, badName.getMessage(), "Check the name", JOptionPane.WARNING_MESSAGE);
+            }
+        }
+    }
+
+    private void select(Patron patron) {
         String line = customerLine(patron.id());
         customerBox.addItem(line);
         customerBox.setSelectedItem(line);
-        log.accept("Added patron " + patron.name() + ": card " + patron.id() + ", "
-                + patron.category().name().toLowerCase() + " (" + service.privilegesOf(patron.category()) + ")");
     }
 
     private void reservePicked() {
