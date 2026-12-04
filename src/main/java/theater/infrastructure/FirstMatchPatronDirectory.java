@@ -9,8 +9,8 @@ import theater.domain.port.PatronDirectory;
 
 /**
  * Composite: asks several directories in order and returns the first patron found.
- * The box office's own walk-in list goes first, so a walk-in can still buy while the
- * legacy registry is down. Neither directory had to change to make this work (OCP).
+ * The counter's own patron list goes first, so a patron added at the counter can still
+ * buy while the legacy registry is down. Neither directory had to change to make this work (OCP).
  */
 public final class FirstMatchPatronDirectory implements PatronDirectory {
 

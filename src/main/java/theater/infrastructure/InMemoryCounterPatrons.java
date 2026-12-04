@@ -7,21 +7,21 @@ import theater.domain.Patron;
 import theater.domain.PatronCategory;
 import theater.domain.PatronId;
 import theater.domain.port.PatronDirectory;
-import theater.domain.port.WalkInRegister;
+import theater.domain.port.PatronRegister;
 
 /**
- * Walk-in customers, kept by the box office itself because the legacy registry is
- * read-only to us. Each walk-in gets a card number W1, W2, ... and is always STANDARD:
- * membership is granted by the membership office, not at the counter.
+ * Patrons added at the box office counter, kept by the box office itself because the
+ * legacy registry is read-only to us. Card numbers C1, C2, ... (C for counter) so they
+ * never clash with the registry's P numbers.
  */
-public final class InMemoryWalkInPatrons implements PatronDirectory, WalkInRegister {
+public final class InMemoryCounterPatrons implements PatronDirectory, PatronRegister {
 
     private final Map<PatronId, Patron> patrons = new LinkedHashMap<>();
     private int sequence;
 
     @Override
-    public synchronized Patron register(String name) {
-        Patron patron = new Patron(PatronId.of("W" + (++sequence)), name, PatronCategory.STANDARD);
+    public synchronized Patron register(String name, PatronCategory category) {
+        Patron patron = new Patron(PatronId.of("C" + (++sequence)), name, category);
         patrons.put(patron.id(), patron);
         return patron;
     }

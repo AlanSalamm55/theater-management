@@ -18,9 +18,9 @@ import theater.infrastructure.AuditingNotificationSender;
 import theater.infrastructure.CsvApprovalRegister;
 import theater.infrastructure.FirstMatchPatronDirectory;
 import theater.infrastructure.InMemoryBookingRepository;
+import theater.infrastructure.InMemoryCounterPatrons;
 import theater.infrastructure.InMemoryHoldRepository;
 import theater.infrastructure.InMemoryPerformanceRepository;
-import theater.infrastructure.InMemoryWalkInPatrons;
 import theater.infrastructure.LegacyPatronRegistryAdapter;
 import theater.infrastructure.LogNotificationSender;
 import theater.infrastructure.PropertiesFeatureFlags;
@@ -41,8 +41,8 @@ final class CompositionRoot {
     CompositionRoot(Clock clock, Path approvalFile, Consumer<String> log) {
         PropertiesFeatureFlags flags = PropertiesFeatureFlags.allOff();          // CR-01 default OFF
         SyntheticPatronRegistry registry = SyntheticPatronRegistry.sample();
-        InMemoryWalkInPatrons walkIns = new InMemoryWalkInPatrons();
-        desk = new CustomerDesk(walkIns);
+        InMemoryCounterPatrons counterPatrons = new InMemoryCounterPatrons();
+        desk = new CustomerDesk(counterPatrons);
         LogNotificationSender delivery = new LogNotificationSender(log);
 
         Map<PatronCategory, PatronPolicy> policies = Map.of(
@@ -55,7 +55,7 @@ final class CompositionRoot {
                 new InMemoryPerformanceRepository(),
                 new InMemoryHoldRepository(),
                 new InMemoryBookingRepository(),
-                new FirstMatchPatronDirectory(walkIns, new LegacyPatronRegistryAdapter(registry)),
+                new FirstMatchPatronDirectory(counterPatrons, new LegacyPatronRegistryAdapter(registry)),
                 policies,
                 new GroupBookingGate(flags, new CsvApprovalRegister(approvalFile), clock),
                 new AuditingNotificationSender(delivery, log));

@@ -14,9 +14,9 @@ import theater.domain.SeatLimitPolicy;
 import theater.domain.port.NotificationSender;
 import theater.infrastructure.FirstMatchPatronDirectory;
 import theater.infrastructure.InMemoryBookingRepository;
+import theater.infrastructure.InMemoryCounterPatrons;
 import theater.infrastructure.InMemoryHoldRepository;
 import theater.infrastructure.InMemoryPerformanceRepository;
-import theater.infrastructure.InMemoryWalkInPatrons;
 import theater.infrastructure.LegacyPatronRegistryAdapter;
 import theater.infrastructure.PropertiesFeatureFlags;
 import theater.infrastructure.SyntheticPatronRegistry;
@@ -36,8 +36,8 @@ public final class Fixture {
     public final PropertiesFeatureFlags flags = PropertiesFeatureFlags.allOff();
     public final CountingApprovalRegister approvals = new CountingApprovalRegister();
     public final SpyNotificationSender spy = new SpyNotificationSender();
-    public final InMemoryWalkInPatrons walkIns = new InMemoryWalkInPatrons();
-    public final CustomerDesk desk = new CustomerDesk(walkIns);
+    public final InMemoryCounterPatrons counterPatrons = new InMemoryCounterPatrons();
+    public final CustomerDesk desk = new CustomerDesk(counterPatrons);
     public final BoxOfficeService service;
 
     public Fixture() {
@@ -48,7 +48,7 @@ public final class Fixture {
     public Fixture(NotificationSender sender) {
         service = new BoxOfficeService(clock,
                 new InMemoryPerformanceRepository(), new InMemoryHoldRepository(), new InMemoryBookingRepository(),
-                new FirstMatchPatronDirectory(walkIns, new LegacyPatronRegistryAdapter(registry)),
+                new FirstMatchPatronDirectory(counterPatrons, new LegacyPatronRegistryAdapter(registry)),
                 Map.of(PatronCategory.STANDARD, SeatLimitPolicy.standard(),
                         PatronCategory.MEMBER, SeatLimitPolicy.member(),
                         PatronCategory.GROUP, new GroupPolicy()),

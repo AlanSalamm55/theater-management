@@ -31,6 +31,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JSplitPane;
 import javax.swing.JTabbedPane;
 import javax.swing.JTable;
+import javax.swing.JTextField;
 import javax.swing.JToggleButton;
 import javax.swing.ListSelectionModel;
 import javax.swing.SwingConstants;
@@ -46,6 +47,7 @@ import theater.domain.BookingId;
 import theater.domain.BookingStatus;
 import theater.domain.BoxOfficeException;
 import theater.domain.Patron;
+import theater.domain.PatronCategory;
 import theater.domain.PatronId;
 import theater.domain.Performance;
 import theater.domain.PerformanceId;
@@ -56,7 +58,7 @@ import theater.domain.port.DirectoryException;
 
 /**
  * The box office counter as a Swing window, laid out in the order the clerk works:
- * pick the show, pick the customer (or add a new one), click seats, Sell (or Reserve).
+ * pick the show, pick the customer (or add a patron), click seats, Sell (or Reserve).
  *
  * Thin by design: every button calls one BoxOfficeService method and then redraws.
  * No rule lives here; the window only turns ids into names a person can read.
@@ -122,7 +124,7 @@ final class BoxOfficeFrame extends JFrame {
         new Timer(2000, e -> refresh()).start();
         setMinimumSize(new Dimension(1150, 720));
         setLocationRelativeTo(null);
-        log.accept("Box office open. Pick a show, pick the customer (or New customer), click seats, then Sell.");
+        log.accept("Box office open. Pick a show, pick the customer (or Add patron), click seats, then Sell.");
     }
 
     // ---- layout ----
@@ -145,7 +147,7 @@ final class BoxOfficeFrame extends JFrame {
         customerBox.setToolTipText("Pick a customer, or type their card number");
         customerBox.addActionListener(e -> showCustomer());
         bar.add(customerBox);
-        bar.add(button("New customer", this::newCustomer));
+        bar.add(button("Add patron", this::addPatron));
         bar.add(customerInfo);
         return bar;
     }
@@ -252,16 +254,37 @@ final class BoxOfficeFrame extends JFrame {
         }
     }
 
-    private void newCustomer() {
-        String name = JOptionPane.showInputDialog(this, "Customer's name:", "New customer", JOptionPane.QUESTION_MESSAGE);
-        if (name == null) {
+    /** Name + type; the dialog shows what the chosen type is allowed before the clerk confirms. */
+    private void addPatron() {
+        JTextField name = new JTextField(18);
+        JComboBox<PatronCategory> type = new JComboBox<>(PatronCategory.values());
+        JLabel privileges = new JLabel();
+        Runnable describe = () -> {
+            PatronCategory chosen = (PatronCategory) type.getSelectedItem();
+            privileges.setText(html("<i>" + service.privilegesOf(chosen) + "</i>"
+                    + (chosen == PatronCategory.GROUP
+                    ? "<br>Can only buy once group booking is on and outreach has approved them." : "")));
+        };
+        type.addActionListener(e -> describe.run());
+        describe.run();
+
+        JPanel form = new JPanel(new GridLayout(0, 1, 4, 4));
+        form.add(new JLabel("Name:"));
+        form.add(name);
+        form.add(new JLabel("Type:"));
+        form.add(type);
+        form.add(privileges);
+        int answer = JOptionPane.showConfirmDialog(this, form, "Add patron",
+                JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+        if (answer != JOptionPane.OK_OPTION) {
             return;                                             // the clerk pressed Cancel
         }
-        Patron patron = desk.registerWalkIn(name);
+        Patron patron = desk.addPatron(name.getText(), (PatronCategory) type.getSelectedItem());
         String line = customerLine(patron.id());
         customerBox.addItem(line);
         customerBox.setSelectedItem(line);
-        log.accept("New customer " + patron.name() + " gets card " + patron.id() + " (standard)");
+        log.accept("Added patron " + patron.name() + ": card " + patron.id() + ", "
+                + patron.category().name().toLowerCase() + " (" + service.privilegesOf(patron.category()) + ")");
     }
 
     private void reservePicked() {
@@ -441,7 +464,8 @@ final class BoxOfficeFrame extends JFrame {
         }
         try {
             customerInfo.setText(service.patron(id)
-                    .map(p -> "✓ " + p.name() + ", " + p.category().name().toLowerCase() + " customer")
+                    .map(p -> "✓ " + p.name() + ", " + p.category().name().toLowerCase() + ": "
+                            + service.privilegesOf(p.category()))
                     .orElse("✗ no active customer with card " + id));
         } catch (DirectoryException e) {
             customerInfo.setText("⚠ " + e.getMessage());

@@ -2,6 +2,17 @@
 
 What changed, in plain words, newest first. Each entry says **what** and **why**.
 
+## 4 Dec 2026 (later): Add patron with a type
+
+- **New customer became Add patron.** The clerk types a name and chooses Standard,
+  Member or Group; the dialog shows that type's privileges (seats, reservation time)
+  before saving. Why: members and groups also need to be added, not only strangers.
+- Privileges come from the type, not a number per person, so changing what "Member"
+  means changes it for everyone in one place.
+- A new Group still needs the group flag on and an outreach approval (CR-01).
+- Counter cards are now **C1, C2, ...** (C for counter) instead of W.
+- 7 tests replace the 5 walk-in tests (119 in total).
+
 ## 4 Dec 2026 (later): new customers
 
 - **New customer button (US-09).** Someone who is not in the patron registry gets their

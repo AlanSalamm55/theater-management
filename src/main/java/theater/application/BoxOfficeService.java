@@ -141,6 +141,17 @@ public final class BoxOfficeService {
         return confirm(hold(performanceId, wanted, patronId).id());
     }
 
+    /** What a patron of this type may do, in words a clerk can read out. */
+    public String privilegesOf(PatronCategory category) {
+        PatronPolicy policy = policies.get(category);
+        return policy.describe() + "; reservations last " + readable(policy.holdDuration());
+    }
+
+    private static String readable(java.time.Duration d) {
+        return d.toHours() >= 24 ? d.toDays() + (d.toDays() == 1 ? " day" : " days")
+                : d.toHours() >= 1 ? d.toHours() + " h" : d.toMinutes() + " min";
+    }
+
     /** Who is this customer? Empty if unknown or lapsed; DirectoryException if the registry is down. */
     public Optional<Patron> patron(PatronId patronId) {
         return patrons.find(patronId);

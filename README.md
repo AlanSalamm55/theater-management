@@ -12,7 +12,7 @@ ever being sold twice**.
 Needs JDK 17 and Maven 3.9. On Windows use Git Bash for the gate.
 
 ```bash
-bash scripts/check.sh                          # the gate: layer rules, build, 117 tests, jar
+bash scripts/check.sh                          # the gate: layer rules, build, 119 tests, jar
 java -jar target/theater-management.jar        # the Swing box office window
 java -jar target/theater-management.jar --console   # a scripted run, no window
 ```
@@ -24,8 +24,8 @@ java -jar target/theater-management.jar --console   # a scripted run, no window
 
 1. **Show:** pick the performance (Hamlet or Macbeth).
 2. **Customer:** pick them from the list (name, type, card number), type a card number,
-   or press **New customer** for someone who is not registered: they get their own card
-   (W1, W2, ...) as a standard customer.
+   or press **Add patron**: type a name and choose Standard, Member or Group. The dialog
+   shows what that type may do. They get their own card (C1, C2, ...).
 3. **Seats:** click the green seats they want; they turn blue.
 4. **Sell to customer:** the seats turn red and the ticket appears under *Sold tickets*.
    Use **Reserve (pay later)** instead if they have not paid; it runs out by itself
@@ -38,12 +38,15 @@ customer's name and the ticket is selected in the list.
 | --- | --- |
 | Sell C5, C6 to Rawa Ahmed, then pick Dana Karim and click C5 | "Sold to Rawa Ahmed" in Seat details |
 | Sell 7 seats to Rawa Ahmed | Refused: standard customers may have at most 6 |
-| **New customer** "Sara Ali", sell her 2 seats | Sold; Seat details says "Sold to Sara Ali (card W1)" |
+| **Add patron** "Sara Ali" as Member, sell her 8 seats | Sold (members may have 10); Seat details says "Sold to Sara Ali (card C1)" |
 | Sold tickets: **Customer arrived**, then **Cancel ticket** | Cancel refused: already checked in |
 | Erbil Drama School (a group), sell 10 seats | Refused: group booking is switched off |
 | Tick **Group booking on**, try again on Hamlet / Macbeth | Allowed on Hamlet; refused on Macbeth (approval revoked) |
 | Tick **Notices fail**, sell | Ticket kept, warning that the notice was not sent |
 | Tick **Patron registry down**, sell | Refused: patron registry unavailable |
+
+**Card numbers:** **P** = from the theater's patron registry (read-only to us),
+**C** = added at our counter. **H** = a reservation (hold), **B** = a sold ticket (booking).
 
 **Why the card number (P100) is there:** two customers can have the same name, so the
 system keys on the card number from the patron registry. The screen shows the name
@@ -67,7 +70,7 @@ Arrows point inward: `ui → application → domain ← infrastructure`. Checked
 | State | `Booking` (private `Phase` enum, no setter) |
 | Adapter | `LegacyPatronRegistryAdapter` |
 | Decorator | `AuditingNotificationSender` |
-| Composite | `FirstMatchPatronDirectory`: walk-in list first, then the legacy registry |
+| Composite | `FirstMatchPatronDirectory`: patrons added at the counter first, then the legacy registry |
 | DIP / ISP | narrow ports in `domain.port`, constructor injection, one composition root |
 | Feature flag | `group.booking.enabled`, default off, fails closed |
 
@@ -86,7 +89,7 @@ Also: [CHANGELOG.md](CHANGELOG.md) (what changed and why, in plain words),
 
 ## Honest status
 
-Done and checked locally: all code, 117 passing tests, the gate, the jar, the window.
+Done and checked locally: all code, 119 passing tests, the gate, the jar, the window.
 
 Still needs the team (marked **[TEAM]** in the docs):
 real hours in the capacity tables, real PR reviews, real retrospectives, flow metrics
