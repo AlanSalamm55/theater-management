@@ -4,39 +4,55 @@ import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 
-// Late cancellation fee report. Written by the previous box office developer.
-// Finance runs it every morning. Do not change the output, they paste it into Excel.
+/**
+ * Late cancellation fee report. Finance runs it every morning and pastes the output into
+ * Excel, so the text must not change.
+ *
+ * Refactored in small steps under the characterisation tests (docs/milestone-4/01):
+ * extract the fee rule, name the bands, build the text with a StringBuilder. Money is
+ * still double and the 50% fallback (SD-01) is still there on purpose: changing either
+ * changes the output, and that is a product decision, not a refactoring.
+ */
 public class LateCancellationFeeReport {
 
-    // rows: bookingId, category, price, showDate (yyyy-MM-dd)
+    private static final String HEADER = "BOOKING   CATEGORY  PRICE     FEE\n";
+    private static final long FREE_FROM_DAYS = 7;
+    private static final long REDUCED_FROM_DAYS = 2;
+
+    /** rows: bookingId, category, price, showDate (yyyy-MM-dd). Short or null rows are skipped. */
     public String run(List<String[]> rows) {
         return run(rows, LocalDate.now());
     }
 
-    // Seam (M4): the same report for a given day, so a test can pin the date.
+    /** Seam: the same report for a given day, so a test can pin the date. */
     String run(List<String[]> rows, LocalDate today) {
-        String out = "BOOKING   CATEGORY  PRICE     FEE\n";
+        StringBuilder out = new StringBuilder(HEADER);
         double total = 0;
-        for (String[] r : rows) {
-            if (r == null || r.length < 4) continue;
-            double price = Double.parseDouble(r[2]);
-            long days = ChronoUnit.DAYS.between(today, LocalDate.parse(r[3]));
-            double fee;
-            if (days >= 7) {
-                fee = 0;
-            } else if (days >= 2) {
-                if (r[1].equals("STANDARD")) fee = price * 0.10;
-                else if (r[1].equals("MEMBER")) fee = price * 0.05;
-                else fee = price * 0.50;
-            } else {
-                if (r[1].equals("STANDARD")) fee = price * 0.50;
-                else if (r[1].equals("MEMBER")) fee = price * 0.25;
-                else fee = price * 0.50;
+        for (String[] row : rows) {
+            if (row == null || row.length < 4) {
+                continue;
             }
-            total = total + fee;
-            out = out + String.format("%-10s%-10s%-10.2f%.2f%n", r[0], r[1], price, fee);
+            String category = row[1];
+            double price = Double.parseDouble(row[2]);
+            long daysAhead = ChronoUnit.DAYS.between(today, LocalDate.parse(row[3]));
+            double fee = price * feeRate(category, daysAhead);
+            total += fee;
+            out.append(String.format("%-10s%-10s%-10.2f%.2f%n", row[0], category, price, fee));
         }
-        out = out + String.format("TOTAL FEES: %.2f%n", total);
-        return out;
+        out.append(String.format("TOTAL FEES: %.2f%n", total));
+        return out.toString();
+    }
+
+    /** The share of the price kept when a booking is cancelled this many days before the show. */
+    static double feeRate(String category, long daysAhead) {
+        if (daysAhead >= FREE_FROM_DAYS) {
+            return 0;
+        }
+        boolean reducedBand = daysAhead >= REDUCED_FROM_DAYS;
+        return switch (category) {
+            case "STANDARD" -> reducedBand ? 0.10 : 0.50;
+            case "MEMBER" -> reducedBand ? 0.05 : 0.25;
+            default -> 0.50;                                  // SD-01: kept as found
+        };
     }
 }
