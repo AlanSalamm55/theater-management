@@ -15,8 +15,8 @@ Two real reviews are needed here. Do not invent them. Suggested PRs to review:
 
 | PR | Author | Reviewer | What to look at | Comment | What changed |
 | --- | --- | --- | --- | --- | --- |
-| 1. Layered restructure (`272d45f`) | Alan | Amanj | Does any domain class import infrastructure? Is `BoxOfficeService` only coordinating? | **[TEAM]** | **[TEAM]** |
-| 2. Fee report seam + refactor (`2a3094c`, `7db30c6`) | Amanj | Alan | Did the refactor change any output? Is SD-01 recorded, not fixed? | **[TEAM]** | **[TEAM]** |
+| 1. Layered restructure (`a733021`) | Alan | Amanj | Does any domain class import infrastructure? Is `BoxOfficeService` only coordinating? | **[TEAM]** | **[TEAM]** |
+| 2. Fee report seam + refactor (`226db2a`, `865a27b`) | Amanj | Alan | Did the refactor change any output? Is SD-01 recorded, not fixed? | **[TEAM]** | **[TEAM]** |
 
 ## Retrospective (C.12)
 

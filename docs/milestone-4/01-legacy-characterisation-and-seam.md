@@ -5,9 +5,9 @@ morning and pastes into Excel. Three commits show the steps:
 
 | Commit | Step |
 | --- | --- |
-| `935a801` | Brought in **as found**. No tests. |
-| `2a3094c` | Added a **seam** and 9 **characterisation tests**. One production line changed. |
-| `7db30c6` | **Refactored** under the tests. No test changed. |
+| `7c93f7b` | Brought in **as found**. No tests. |
+| `226db2a` | Added a **seam** and 9 **characterisation tests**. One production line changed. |
+| `865a27b` | **Refactored** under the tests. No test changed. |
 
 ## Smells (as found)
 
