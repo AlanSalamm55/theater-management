@@ -11,7 +11,8 @@
 | 5 | US-04 | As a clerk, I confirm a hold into a booking so the patron has those seats | EP-2 Selling | 2 |
 | 6 | US-05 | As a clerk, I cancel a booking before check-in so the seats go back on sale | EP-3 Changes | 2 |
 
-Later: US-06 seat out of service, US-07 check in, US-08 complete, CR-01 group booking.
+Later: US-06 seat out of service, US-07 check in, US-08 complete, CR-01 group booking,
+US-09 serve a customer who is not in the registry (added after trying the window).
 
 **Why this order.** EN-01 first, because a broken pipeline found in the last week cannot
 be fixed by working harder. US-01 and US-02 next: everything needs a performance, and

@@ -2,6 +2,17 @@
 
 What changed, in plain words, newest first. Each entry says **what** and **why**.
 
+## 4 Dec 2026 (later): new customers
+
+- **New customer button (US-09).** Someone who is not in the patron registry gets their
+  own card number (W1, W2, ...) as a standard customer. Why: a shared "walk-in" account
+  would make all strangers share one 6-seat limit.
+- They are kept in our own list (`InMemoryWalkInPatrons`) because the legacy registry
+  is read-only to us. `FirstMatchPatronDirectory` checks our list first, then the
+  registry, so a walk-in can still buy while the registry is down.
+- Step numbers removed from the screen labels (the "4." on Sell looked like a seat count).
+- 5 new tests (117 in total).
+
 ## 4 Dec 2026 (later): easier counter screen
 
 - **The window follows the clerk's steps:** 1. show, 2. customer, 3. seats, 4. Sell.

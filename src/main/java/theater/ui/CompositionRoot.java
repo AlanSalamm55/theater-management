@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
 import theater.application.BoxOfficeService;
+import theater.application.CustomerDesk;
 import theater.application.GroupBookingGate;
 import theater.domain.GroupPolicy;
 import theater.domain.PatronCategory;
@@ -15,9 +16,11 @@ import theater.domain.SeatLimitPolicy;
 import theater.domain.port.FeatureFlags;
 import theater.infrastructure.AuditingNotificationSender;
 import theater.infrastructure.CsvApprovalRegister;
+import theater.infrastructure.FirstMatchPatronDirectory;
 import theater.infrastructure.InMemoryBookingRepository;
 import theater.infrastructure.InMemoryHoldRepository;
 import theater.infrastructure.InMemoryPerformanceRepository;
+import theater.infrastructure.InMemoryWalkInPatrons;
 import theater.infrastructure.LegacyPatronRegistryAdapter;
 import theater.infrastructure.LogNotificationSender;
 import theater.infrastructure.PropertiesFeatureFlags;
@@ -33,10 +36,13 @@ final class CompositionRoot {
     private final BoxOfficeService service;
     private final DemoSwitches switches;
     private final List<PatronId> customers;
+    private final CustomerDesk desk;
 
     CompositionRoot(Clock clock, Path approvalFile, Consumer<String> log) {
         PropertiesFeatureFlags flags = PropertiesFeatureFlags.allOff();          // CR-01 default OFF
         SyntheticPatronRegistry registry = SyntheticPatronRegistry.sample();
+        InMemoryWalkInPatrons walkIns = new InMemoryWalkInPatrons();
+        desk = new CustomerDesk(walkIns);
         LogNotificationSender delivery = new LogNotificationSender(log);
 
         Map<PatronCategory, PatronPolicy> policies = Map.of(
@@ -49,7 +55,7 @@ final class CompositionRoot {
                 new InMemoryPerformanceRepository(),
                 new InMemoryHoldRepository(),
                 new InMemoryBookingRepository(),
-                new LegacyPatronRegistryAdapter(registry),
+                new FirstMatchPatronDirectory(walkIns, new LegacyPatronRegistryAdapter(registry)),
                 policies,
                 new GroupBookingGate(flags, new CsvApprovalRegister(approvalFile), clock),
                 new AuditingNotificationSender(delivery, log));
@@ -79,5 +85,9 @@ final class CompositionRoot {
     /** The demo registry's card numbers, so the clerk can pick a customer from a list. */
     List<PatronId> customers() {
         return customers;
+    }
+
+    CustomerDesk desk() {
+        return desk;
     }
 }

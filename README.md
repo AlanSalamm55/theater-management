@@ -12,7 +12,7 @@ ever being sold twice**.
 Needs JDK 17 and Maven 3.9. On Windows use Git Bash for the gate.
 
 ```bash
-bash scripts/check.sh                          # the gate: layer rules, build, 112 tests, jar
+bash scripts/check.sh                          # the gate: layer rules, build, 117 tests, jar
 java -jar target/theater-management.jar        # the Swing box office window
 java -jar target/theater-management.jar --console   # a scripted run, no window
 ```
@@ -23,7 +23,9 @@ java -jar target/theater-management.jar --console   # a scripted run, no window
 ### Using the window (how a sale works)
 
 1. **Show:** pick the performance (Hamlet or Macbeth).
-2. **Customer:** pick them from the list (name, type, card number) or type a card number.
+2. **Customer:** pick them from the list (name, type, card number), type a card number,
+   or press **New customer** for someone who is not registered: they get their own card
+   (W1, W2, ...) as a standard customer.
 3. **Seats:** click the green seats they want; they turn blue.
 4. **Sell to customer:** the seats turn red and the ticket appears under *Sold tickets*.
    Use **Reserve (pay later)** instead if they have not paid; it runs out by itself
@@ -36,6 +38,7 @@ customer's name and the ticket is selected in the list.
 | --- | --- |
 | Sell C5, C6 to Rawa Ahmed, then pick Dana Karim and click C5 | "Sold to Rawa Ahmed" in Seat details |
 | Sell 7 seats to Rawa Ahmed | Refused: standard customers may have at most 6 |
+| **New customer** "Sara Ali", sell her 2 seats | Sold; Seat details says "Sold to Sara Ali (card W1)" |
 | Sold tickets: **Customer arrived**, then **Cancel ticket** | Cancel refused: already checked in |
 | Erbil Drama School (a group), sell 10 seats | Refused: group booking is switched off |
 | Tick **Group booking on**, try again on Hamlet / Macbeth | Allowed on Hamlet; refused on Macbeth (approval revoked) |
@@ -64,6 +67,7 @@ Arrows point inward: `ui → application → domain ← infrastructure`. Checked
 | State | `Booking` (private `Phase` enum, no setter) |
 | Adapter | `LegacyPatronRegistryAdapter` |
 | Decorator | `AuditingNotificationSender` |
+| Composite | `FirstMatchPatronDirectory`: walk-in list first, then the legacy registry |
 | DIP / ISP | narrow ports in `domain.port`, constructor injection, one composition root |
 | Feature flag | `group.booking.enabled`, default off, fails closed |
 
@@ -82,7 +86,7 @@ Also: [CHANGELOG.md](CHANGELOG.md) (what changed and why, in plain words),
 
 ## Honest status
 
-Done and checked locally: all code, 112 passing tests, the gate, the jar, the window.
+Done and checked locally: all code, 117 passing tests, the gate, the jar, the window.
 
 Still needs the team (marked **[TEAM]** in the docs):
 real hours in the capacity tables, real PR reviews, real retrospectives, flow metrics

@@ -35,7 +35,7 @@ public final class TheaterApp {
             }
             ActivityLog log = new ActivityLog();
             CompositionRoot root = new CompositionRoot(Clock.systemDefaultZone(), approvals, log);
-            new BoxOfficeFrame(root.service(), root.customers(), root.switches(), log).setVisible(true);
+            new BoxOfficeFrame(root.service(), root.desk(), root.customers(), root.switches(), log).setVisible(true);
         });
     }
 

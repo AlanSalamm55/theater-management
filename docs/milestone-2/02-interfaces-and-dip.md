@@ -10,7 +10,8 @@ All in `theater.domain.port`. Each one says only what the box office needs.
 | `java.time.Clock` (JDK) | `instant()` | `Clock.system(...)` | `MutableClock` (stub) |
 | `HoldRepository` | `save`, `find`, `remove`, `all` | `InMemoryHoldRepository` | the same in-memory class (fake) |
 | `BookingRepository`, `PerformanceRepository` | `save`, `find`, `all` | in-memory | in-memory (fake) |
-| `PatronDirectory` | `find(PatronId)` | `LegacyPatronRegistryAdapter` | `SyntheticPatronRegistry` behind the real adapter |
+| `PatronDirectory` | `find(PatronId)` | `FirstMatchPatronDirectory` (walk-ins, then `LegacyPatronRegistryAdapter`) | `SyntheticPatronRegistry` behind the real adapter |
+| `WalkInRegister` | `register(name)` | `InMemoryWalkInPatrons` | the same |
 | `ApprovalRegister` | `find(patron, performance)` | `CsvApprovalRegister` | `CountingApprovalRegister` (fake + counter) |
 | `FeatureFlags` | `isEnabled(name)` | `PropertiesFeatureFlags` | the same |
 

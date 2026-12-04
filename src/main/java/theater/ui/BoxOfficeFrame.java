@@ -40,6 +40,7 @@ import javax.swing.plaf.basic.BasicToggleButtonUI;
 import javax.swing.table.DefaultTableModel;
 import theater.application.BoxOfficeService;
 import theater.application.ConfirmationResult;
+import theater.application.CustomerDesk;
 import theater.domain.Booking;
 import theater.domain.BookingId;
 import theater.domain.BookingStatus;
@@ -55,7 +56,7 @@ import theater.domain.port.DirectoryException;
 
 /**
  * The box office counter as a Swing window, laid out in the order the clerk works:
- * 1. pick the show, 2. pick the customer, 3. click seats, 4. Sell (or Reserve).
+ * pick the show, pick the customer (or add a new one), click seats, Sell (or Reserve).
  *
  * Thin by design: every button calls one BoxOfficeService method and then redraws.
  * No rule lives here; the window only turns ids into names a person can read.
@@ -73,6 +74,7 @@ final class BoxOfficeFrame extends JFrame {
             DateTimeFormatter.ofPattern("EEE d MMM, HH:mm").withZone(ZoneId.systemDefault());
 
     private final BoxOfficeService service;
+    private final CustomerDesk desk;
     private final ActivityLog log;
     private final Map<PatronId, String> names = new HashMap<>();
 
@@ -96,9 +98,11 @@ final class BoxOfficeFrame extends JFrame {
             };
     private final JTable ticketTable = new JTable(ticketModel);
 
-    BoxOfficeFrame(BoxOfficeService service, List<PatronId> customers, DemoSwitches switches, ActivityLog log) {
+    BoxOfficeFrame(BoxOfficeService service, CustomerDesk desk, List<PatronId> customers,
+                   DemoSwitches switches, ActivityLog log) {
         super("Theater Box Office");
         this.service = service;
+        this.desk = desk;
         this.log = log;
         setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
         setLayout(new BorderLayout(8, 8));
@@ -118,14 +122,14 @@ final class BoxOfficeFrame extends JFrame {
         new Timer(2000, e -> refresh()).start();
         setMinimumSize(new Dimension(1150, 720));
         setLocationRelativeTo(null);
-        log.accept("Box office open. Pick a show, pick the customer, click seats, then Sell.");
+        log.accept("Box office open. Pick a show, pick the customer (or New customer), click seats, then Sell.");
     }
 
     // ---- layout ----
 
     private JPanel topBar(List<PatronId> customers) {
         JPanel bar = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 8));
-        bar.add(bold("1. Show:"));
+        bar.add(bold("Show:"));
         showBox.setRenderer((list, show, index, selected, focus) -> {
             JLabel label = new JLabel(show == null ? "" : show.title() + "  —  " + SHOW_TIME.format(show.window().start()));
             label.setOpaque(true);
@@ -134,20 +138,21 @@ final class BoxOfficeFrame extends JFrame {
         });
         bar.add(showBox);
 
-        bar.add(bold("    2. Customer:"));
+        bar.add(bold("    Customer:"));
         customers.forEach(id -> customerBox.addItem(customerLine(id)));
         customerBox.setEditable(true);                 // or type any card number
         customerBox.setPrototypeDisplayValue("Erbil Drama School · GROUP · card P300   ");
         customerBox.setToolTipText("Pick a customer, or type their card number");
         customerBox.addActionListener(e -> showCustomer());
         bar.add(customerBox);
+        bar.add(button("New customer", this::newCustomer));
         bar.add(customerInfo);
         return bar;
     }
 
     private JPanel seatPanel() {
         JPanel panel = new JPanel(new BorderLayout(6, 6));
-        panel.setBorder(BorderFactory.createTitledBorder("3. Click the seats the customer wants  (click a red or amber seat to see who has it)"));
+        panel.setBorder(BorderFactory.createTitledBorder("Click the seats the customer wants  (click a red or amber seat to see who has it)"));
         JLabel stage = new JLabel("STAGE", SwingConstants.CENTER);
         stage.setFont(stage.getFont().deriveFont(Font.BOLD, 14f));
         stage.setOpaque(true);
@@ -162,7 +167,7 @@ final class BoxOfficeFrame extends JFrame {
         south.add(picked);
 
         JPanel actions = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        JButton sell = button("4. Sell to customer", this::sellPicked);
+        JButton sell = button("Sell to customer", this::sellPicked);
         sell.setFont(sell.getFont().deriveFont(Font.BOLD, 14f));
         actions.add(sell);
         actions.add(button("Reserve (pay later)", this::reservePicked));
@@ -245,6 +250,18 @@ final class BoxOfficeFrame extends JFrame {
         if (!result.noticeDelivered()) {
             JOptionPane.showMessageDialog(this, result.message(), "Sold, but no notice", JOptionPane.WARNING_MESSAGE);
         }
+    }
+
+    private void newCustomer() {
+        String name = JOptionPane.showInputDialog(this, "Customer's name:", "New customer", JOptionPane.QUESTION_MESSAGE);
+        if (name == null) {
+            return;                                             // the clerk pressed Cancel
+        }
+        Patron patron = desk.registerWalkIn(name);
+        String line = customerLine(patron.id());
+        customerBox.addItem(line);
+        customerBox.setSelectedItem(line);
+        log.accept("New customer " + patron.name() + " gets card " + patron.id() + " (standard)");
     }
 
     private void reservePicked() {
