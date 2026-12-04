@@ -1,57 +1,79 @@
 # Theater Management System
 
 SE506 Object Oriented Development and Agile Practices, University of Kurdistan Hewlêr.
-Team: Alan Salam Mohammed and Amanj Shexmohammed.
+Team: **Alan Salam Mohammed** and **Amanj Shexmohammed**.
 
 A box office clerk can see which seats are free for a performance, hold them for a
-named patron while the patron decides, and confirm the sale, without the same seat
-ever being sold twice.
+named patron while the patron decides, and confirm the sale, **without the same seat
+ever being sold twice**.
 
-## Requirements
+## Run it
 
-- JDK 17 (Temurin or any OpenJDK build)
-- Maven 3.9
-- Bash. On Windows use Git Bash or WSL; PowerShell cannot run the gate script.
-
-## Run the gate
-
-From the repository root:
+Needs JDK 17 and Maven 3.9. On Windows use Git Bash for the gate.
 
 ```bash
-bash scripts/check.sh
+bash scripts/check.sh                          # the gate: layer rules, build, 107 tests, jar
+java -jar target/theater-management.jar        # the Swing box office window
+java -jar target/theater-management.jar --console   # a scripted run, no window
 ```
 
-The script runs `mvn --batch-mode verify`, which compiles with `--release 17` and
-runs all 12 tests, and prints `Gate passed.` only after everything succeeded. It stops
-at the first failure and exits non-zero. If Maven is not on your PATH:
+`--approvals <file>` points the app at another group approval CSV
+(default `config/group-approvals.csv`).
 
-```bash
-MVN=/c/Users/alans/tools/apache-maven-3.9.16/bin/mvn bash scripts/check.sh
-```
+### Things to try in the window
 
-## Run the demonstration
-
-```bash
-java -cp target/classes theater.Milestone1Demo
-```
-
-Fixed synthetic data, no interaction. Run it in a fresh process to get the same
-starting state.
-
-## Where things are
-
-| Path | What it holds |
+| Do this | You should see |
 | --- | --- |
-| `src/main/java/theater` | Application classes |
-| `src/test/java/theater` | JUnit 5 tests, one per acceptance example |
-| `docs/evidence/` | Build logs kept as evidence, including the red and green runs |
-| `scripts/check.sh` | The gate |
-| `docs/` | Vision, backlog, iteration plan, agreements, decision records |
-| `.github/workflows/check.yml` | The hosted run of the same gate |
+| Patron `P100`, click C5 and C6, **Hold picked seats** | Seats turn amber; hold appears in the Holds tab |
+| Patron `P200`, try C5 | Refused: "Seat C5 is not free" |
+| Holds tab, **Confirm** | Seats turn red; audit lines and the notice in the log |
+| Bookings tab, **Check in**, then **Cancel** | Cancel refused: "Cannot cancel a CHECKED_IN booking" |
+| Patron `P300` (a school), hold 10 seats | Refused: group booking is switched off |
+| Tick **Group booking flag**, try again on Hamlet | Held for 1 day (approved in the CSV) |
+| Same on Macbeth | Refused: approval revoked |
+| Tick **Notices fail**, confirm a hold | Booking kept, warning that the notice was not sent |
+| Tick **Registry down**, hold anything | Refused: patron registry unavailable |
 
-## Status
+Sample patrons: P100 standard, P200 member, P300 group, P400 lapsed, P500 corrupted row.
 
-US-01 to US-06 are implemented and covered by 12 passing tests. The MVP flow is
-`docs/MVP-DEMO.md`. What the system does not do is listed there too, and
-`docs/EVIDENCE-MAP.md` holds the honest state of each piece of milestone evidence,
-including what has not run in hosted CI yet.
+## How it is built
+
+```
+theater.ui              Swing window, console demo, CompositionRoot (wires everything)
+theater.application     BoxOfficeService (use cases), GroupBookingGate (CR-01)
+theater.domain          entities, value objects, policies, rules
+theater.domain.port     interfaces the domain needs (storage, patrons, notices, approvals, flags)
+theater.infrastructure  in-memory storage, legacy registry adapter, CSV register, audit decorator
+```
+
+Arrows point inward: `ui → application → domain ← infrastructure`. Checked by the gate.
+
+| Principle / pattern | Where |
+| --- | --- |
+| Strategy | `PatronPolicy`: `SeatLimitPolicy.standard()/member()`, `GroupPolicy` |
+| State | `Booking` (private `Phase` enum, no setter) |
+| Adapter | `LegacyPatronRegistryAdapter` |
+| Decorator | `AuditingNotificationSender` |
+| DIP / ISP | narrow ports in `domain.port`, constructor injection, one composition root |
+| Feature flag | `group.booking.enabled`, default off, fails closed |
+
+## Documents
+
+| Milestone | Folder |
+| --- | --- |
+| 1 · Sprint 0: vision, domain model, backlog, wireframes, DoD | [docs/milestone-1](docs/milestone-1) |
+| 2 · Sprint 1: smells and SOLID, ports and DIP, TDD and doubles, retro | [docs/milestone-2](docs/milestone-2) |
+| 3 · Sprint 2: Adapter, Strategy and State, layers, retro | [docs/milestone-3](docs/milestone-3), [ADR-001](docs/ADR-001-layered-architecture.md) |
+| 4 · Sprint 3: legacy code, flow metrics, CR-01 flag and CI/CD, retro | [docs/milestone-4](docs/milestone-4), [ADR-002](docs/ADR-002-injected-change-and-flag.md) |
+
+Also: [CHANGELOG.md](CHANGELOG.md) (what changed and why, in plain words),
+[docs/AI-ASSISTANCE.md](docs/AI-ASSISTANCE.md), [docs/evidence](docs/evidence) (build logs),
+[docs/archive](docs/archive) (the 27 Nov first drafts).
+
+## Honest status
+
+Done and checked locally: all code, 107 passing tests, the gate, the jar, the window.
+
+Still needs the team (marked **[TEAM]** in the docs):
+real hours in the capacity tables, real PR reviews, real retrospectives, flow metrics
+from a real board, and the link to the first green GitHub Actions run.

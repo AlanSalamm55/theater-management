@@ -1,0 +1,42 @@
+# Change log
+
+What changed, in plain words, newest first. Each entry says **what** and **why**.
+
+## 4 Dec 2026: Sprints 1–3
+
+**Code**
+- **Split the code into four layers** (`ui`, `application`, `domain`, `infrastructure`).
+  Why: the rules can be tested without Swing, files or a real clock, and new outside
+  systems plug in without touching the rules.
+- **Patron categories with their own limits** (Strategy). Standard: 6 seats, 15 min.
+  Member: 10 seats, 30 min. Group: one block of up to 40, 1 day.
+- **Booking lifecycle** (State): confirmed → checked in → completed, or confirmed →
+  cancelled. Why: you cannot cancel after the patron is already inside.
+- **Patrons come from the legacy registry** through an Adapter. Why: we cannot change
+  the old system, and its one-letter codes should not leak into our code.
+- **Confirmation notice** with an audit trail (Decorator). If the notice fails, the
+  booking is kept and the clerk is told.
+- **CR-01 group booking** behind the `group.booking.enabled` flag, off by default,
+  approvals read from `config/group-approvals.csv`. A broken file refuses the sale.
+- **Swing window** for the clerk: seat map, holds, bookings, activity log, and three
+  switches to show the flag and the failure cases.
+- **Bug fixed:** the seat limit check could overflow with huge numbers and say "yes".
+  Found by a contract test that runs against every policy.
+- **Legacy fee report** added as found, then given a date seam, 9 characterisation tests
+  and a small refactor. A suspected defect (SD-01: groups charged 50%) is recorded,
+  not fixed, until Finance decides.
+
+**Tests and build**
+- 12 tests → **107 tests**. Test doubles: stub clock, fake storage, spy and fault senders.
+- The gate now checks forbidden imports first, then builds and tests.
+- CI file renamed to `ci.yml`; it also keeps the runnable jar.
+- `.gitattributes` keeps shell scripts in LF so the gate runs on Linux CI.
+
+**Docs**
+- New folders `docs/milestone-1` to `docs/milestone-4`, two ADRs, this change log.
+- The 27 Nov drafts moved to `docs/archive`.
+
+## 27 Nov 2026: Sprint 0 baseline
+
+- One package `theater`, US-01 to US-06, 12 tests, gate script and CI workflow.
+- First red-green-refactor cycle on the hold expiry instant (logs in `docs/evidence`).

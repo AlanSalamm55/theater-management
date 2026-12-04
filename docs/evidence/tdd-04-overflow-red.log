@@ -1,0 +1,8 @@
+# mvn -q -B test, 4 Dec 2026, before the fix to SeatLimitPolicy.permits (excerpt, copied from the build output)
+[ERROR] Tests run: 19, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.093 s <<< FAILURE! -- in theater.domain.PatronPolicyTest
+[ERROR] theater.domain.PatronPolicyTest.everyPolicyAnswersNoToNonsenseInsteadOfThrowing(PatronPolicy)[1] -- Time elapsed: 0.013 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <false> but was: <true>
+[ERROR] theater.domain.PatronPolicyTest.everyPolicyAnswersNoToNonsenseInsteadOfThrowing(PatronPolicy)[2] -- Time elapsed: 0.003 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <false> but was: <true>
+[ERROR]   PatronPolicyTest.everyPolicyAnswersNoToNonsenseInsteadOfThrowing:52 expected: <false> but was: <true>
+[ERROR] Tests run: 98, Failures: 2, Errors: 0, Skipped: 0
