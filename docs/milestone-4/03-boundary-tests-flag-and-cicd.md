@@ -72,7 +72,7 @@ Also: `rollback_turningTheFlagOffAgainStopsNewGroupHolds`.
 | --- | --- | --- | --- |
 | 1 | Checkout + JDK 17 | `.github/workflows/ci.yml` | — |
 | 2 | Layer rules | `scripts/check.sh` step 1 | a forbidden import |
-| 3 | Build + 107 tests | `mvn verify` | a compile error or a red test |
+| 3 | Build + 112 tests | `mvn verify` | a compile error or a red test |
 | 4 | Package | `mvn verify` builds `target/theater-management.jar` | — |
 | 5 | Keep artifacts | upload test reports + jar | — |
 

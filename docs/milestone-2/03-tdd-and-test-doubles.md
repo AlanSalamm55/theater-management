@@ -24,7 +24,7 @@
 
 ## Test table (Arrange, Act, Assert)
 
-107 tests in total; a selection:
+112 tests in total; a selection:
 
 | # | Test | Arrange | Act | Assert |
 | --- | --- | --- | --- | --- |

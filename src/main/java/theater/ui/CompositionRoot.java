@@ -2,12 +2,14 @@ package theater.ui;
 
 import java.nio.file.Path;
 import java.time.Clock;
+import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
 import theater.application.BoxOfficeService;
 import theater.application.GroupBookingGate;
 import theater.domain.GroupPolicy;
 import theater.domain.PatronCategory;
+import theater.domain.PatronId;
 import theater.domain.PatronPolicy;
 import theater.domain.SeatLimitPolicy;
 import theater.domain.port.FeatureFlags;
@@ -30,6 +32,7 @@ final class CompositionRoot {
 
     private final BoxOfficeService service;
     private final DemoSwitches switches;
+    private final List<PatronId> customers;
 
     CompositionRoot(Clock clock, Path approvalFile, Consumer<String> log) {
         PropertiesFeatureFlags flags = PropertiesFeatureFlags.allOff();          // CR-01 default OFF
@@ -61,6 +64,7 @@ final class CompositionRoot {
                         registry.switchOn();
                     }
                 });
+        customers = registry.codes().stream().map(PatronId::of).toList();
         SampleData.openSamplePerformances(service);
     }
 
@@ -70,5 +74,10 @@ final class CompositionRoot {
 
     DemoSwitches switches() {
         return switches;
+    }
+
+    /** The demo registry's card numbers, so the clerk can pick a customer from a list. */
+    List<PatronId> customers() {
+        return customers;
     }
 }

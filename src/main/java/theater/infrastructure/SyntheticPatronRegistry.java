@@ -1,6 +1,7 @@
 package theater.infrastructure;
 
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -23,6 +24,11 @@ public final class SyntheticPatronRegistry implements LegacyPatronRegistry {
 
     public void switchOn() {
         down = false;
+    }
+
+    /** Every card number in the registry, for the demo's customer list. */
+    public List<String> codes() {
+        return List.copyOf(rows.keySet());
     }
 
     @Override

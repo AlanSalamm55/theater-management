@@ -5,7 +5,7 @@
 | **Task** | Draft the Sprint 0 documents and a first MVP | Restructure into layers, add patterns, GUI, CR-01, legacy report, tests and the milestone documents |
 | **Tool and model** | Claude Code (Claude Opus) | Claude Code (Claude Opus 5.5) |
 | **Context given** | The course book chapters and appendices, the team's domain choice | The Moodle milestone briefs, the existing repository, the lecture material |
-| **Output received** | Code, tests, docs (see `archive/AI-ASSISTANCE.md`) | All code under `src/`, the 107 tests, `scripts/check.sh`, these documents |
+| **Output received** | Code, tests, docs (see `archive/AI-ASSISTANCE.md`) | All code under `src/`, the 112 tests, `scripts/check.sh`, these documents |
 | **Rejected or corrected** | An inclusive hold expiry, rejected by a failing test | An overflowing seat limit check, caught by a failing test and fixed; GUI showing lapsed holds, moved into the service |
 | **Decision** | Accepted as a baseline to review | Accepted as a draft for the team to read, change and defend |
 | **Verification** | `mvn verify`, logs in `evidence/` | Gate run locally; every test seen passing; the window run by hand |

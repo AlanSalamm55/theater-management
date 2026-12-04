@@ -6,6 +6,7 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import theater.domain.Booking;
 import theater.domain.BookingId;
 import theater.domain.HoldId;
@@ -130,6 +131,34 @@ public final class BoxOfficeService {
                 TimeWindow.lasting(now, policy.holdDuration()));
         holds.save(hold);
         return hold;
+    }
+
+    /**
+     * The walk-up sale: the customer is paying now, so hold and confirm in one step.
+     * Same rules as hold() then confirm(); if the hold is refused nothing is stored.
+     */
+    public ConfirmationResult sell(PerformanceId performanceId, List<SeatId> wanted, PatronId patronId) {
+        return confirm(hold(performanceId, wanted, patronId).id());
+    }
+
+    /** Who is this customer? Empty if unknown or lapsed; DirectoryException if the registry is down. */
+    public Optional<Patron> patron(PatronId patronId) {
+        return patrons.find(patronId);
+    }
+
+    /** Who bought this seat? The active (not cancelled) booking covering it, if any. A question. */
+    public Optional<Booking> bookingOn(PerformanceId performanceId, SeatId seatId) {
+        return bookings.all().stream()
+                .filter(b -> b.performance().equals(performanceId) && b.covers(seatId))
+                .findFirst();
+    }
+
+    /** Who is holding this seat right now? The live hold covering it, if any. A question. */
+    public Optional<SeatHold> liveHoldOn(PerformanceId performanceId, SeatId seatId) {
+        Instant now = clock.instant();
+        return holds.all().stream()
+                .filter(h -> h.performance().equals(performanceId) && h.isLiveAt(now) && h.covers(seatId))
+                .findFirst();
     }
 
     /** Give held seats back before the hold expires. */
