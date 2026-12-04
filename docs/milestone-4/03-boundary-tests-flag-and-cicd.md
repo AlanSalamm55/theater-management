@@ -76,8 +76,11 @@ Also: `rollback_turningTheFlagOffAgainStopsNewGroupHolds`.
 | 4 | Package | `mvn verify` builds `target/theater-management.jar` | — |
 | 5 | Keep artifacts | upload test reports + jar | — |
 
-**First hosted run:** green on 4 Dec 2026 for commit `e321be6`:
+**First hosted run:** green on 4 Dec 2026:
 https://github.com/AlanSalamm55/theater-management/actions/runs/47342082529
+(it ran on commit `3634c96`; commit messages were reworded afterwards, so the same code is
+now `e321be6`. The run on the reworded history was also green:
+https://github.com/AlanSalamm55/theater-management/actions/runs/47343051909)
 (GitHub warned that the v4 actions run on a deprecated Node version; moving to the v5
 actions is a small follow-up.)
 
